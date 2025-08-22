@@ -21,7 +21,7 @@ def verify_password(plain_password:str,hashed_password)->bool:
 
 def create_access_token(sub:str)->str:
     expiry=datetime.now(timezone.utc) + timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
-    payload={"sub":str,"exp":expiry}
+    payload={"sub":sub,"exp":expiry}
     return jwt.encode(payload,settings.JWT_SECRET_KEY,algorithm=settings.JWT_ALG)
 
 async def get_current_user(

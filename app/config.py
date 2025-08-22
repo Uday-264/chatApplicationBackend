@@ -1,10 +1,10 @@
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings
 import os
 
 class Settings(BaseSettings):
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL",
-        "postgresql+asyncpg://user:password@localhost:5432/chatdb"
+        "postgresql+asyncpg://postgres:uday123@localhost:5432/chatdb"
     )
 
     JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "uday264")
