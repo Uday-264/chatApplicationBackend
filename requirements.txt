@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+SQLModel>=0.0.21
+SQLAlchemy>=2.0
+asyncpg
+python-jose[cryptography]
+passlib[bcrypt]
+pydantic>=2
+python-multipart
