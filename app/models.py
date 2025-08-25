@@ -1,6 +1,6 @@
 from __future__ import annotations
 from sqlmodel import SQLModel, Field, Relationship, UniqueConstraint
-from sqlalchemy import Column
+from sqlalchemy import Column, DateTime
 import sqlalchemy.dialects.postgresql as pg
 from typing import List
 from datetime import datetime, timezone
@@ -50,7 +50,9 @@ class Message(SQLModel, table=True):
     chat_id: uuid.UUID = Field(foreign_key="chats.id", nullable=False, index=True)
     sender_id: uuid.UUID = Field(foreign_key="users.id", nullable=False, index=True)
     content: str = Field(nullable=False)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc),
+        sa_column=Column(DateTime(timezone=True), nullable=False))
 
     chat: "Chat" = Relationship(
         back_populates="messages",
